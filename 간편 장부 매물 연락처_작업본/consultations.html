@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>간편 부동산 장부 - 상담메모장</title>
+    <link rel="stylesheet" href="consultations.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <nav class="app-switcher" aria-label="프로그램 화면 선택">
+        <a class="app-switcher-link" href="/">매물장</a>
+        <a class="app-switcher-link active" href="/consultations.html">상담메모장</a>
+        <a class="app-switcher-link" href="/data-management.html">자료관리</a>
+      </nav>
+
+      <header class="topbar">
+        <div>
+          <p class="kicker">간편</p>
+          <h1>간편 부동산 상담 메모장</h1>
+          <p class="topbar-description">손님 조건과 다음 연락을 한곳에서 가볍게 정리합니다.</p>
+        </div>
+        <div class="topbar-tools">
+          <div class="server-status" id="serverStatus">
+            <span class="status-dot"></span>
+            <span>저장 서버 확인 중</span>
+          </div>
+          <div class="summary-strip consultation-summary-strip" aria-label="상담 현황">
+            <span><b id="totalCount">0</b> 전체</span>
+            <span><b id="activeCount">0</b> 진행중</span>
+            <span><b id="todayCount">0</b> 오늘연락</span>
+            <span><b id="overdueCount">0</b> 지난연락</span>
+          </div>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="메모장 메뉴">
+        <button class="tab tab-button active" type="button" data-tab="form">빠른 상담 등록</button>
+        <button class="tab tab-button" type="button" data-tab="list">저장된 손님 <span id="listBadge">0</span></button>
+        <button class="tab tab-button" type="button" data-tab="phones">전화번호 선택 <span id="phoneBadge">0</span></button>
+        <button class="tab tab-button" type="button" data-tab="followup">연락 예정 <span id="followupBadge">0</span></button>
+      </nav>
+
+      <section class="tab-panel active" id="formPanel" data-panel="form">
+        <form id="consultationForm" class="form-panel consultation-form">
+          <input type="hidden" id="recordId" />
+          <div class="form-head consultation-form-head">
+            <div>
+              <p class="kicker">QUICK NOTE</p>
+              <h2 id="formTitle">새 상담 메모</h2>
+            </div>
+            <p class="form-guide">연락처나 단지명 등 아는 내용만 먼저 적어도 저장할 수 있습니다.</p>
+          </div>
+
+          <div class="form-section">
+            <h3>손님 기본정보</h3>
+            <div class="form-grid three-cols">
+              <label class="field">
+                <span>연락처</span>
+                <input id="phone" autocomplete="off" inputmode="tel" placeholder="010-0000-0000" />
+              </label>
+              <label class="field">
+                <span>상담일</span>
+                <input id="consultationDate" type="date" />
+              </label>
+              <label class="field">
+                <span>유입 경로</span>
+                <select id="source">
+                  <option value="">선택 안 함</option>
+                  <option>전화</option>
+                  <option>방문</option>
+                  <option>문자</option>
+                  <option>소개</option>
+                  <option>광고</option>
+                  <option>기타</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>찾는 조건</h3>
+            <div class="form-grid three-cols">
+              <label class="field">
+                <span>매물 종류</span>
+                <select id="propertyType">
+                  <option>아파트</option>
+                  <option>오피스텔</option>
+                  <option>빌라</option>
+                  <option>상가</option>
+                  <option>사무실</option>
+                  <option>토지</option>
+                  <option>기타</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>거래 유형</span>
+                <select id="dealType">
+                  <option>매매</option>
+                  <option>전세</option>
+                  <option>월세</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>진행 상태</span>
+                <input id="status" autocomplete="off" placeholder="예: 신규 상담, 재통화 예정" />
+              </label>
+              <label class="field wide-two">
+                <span>단지명</span>
+                <input id="complexName" autocomplete="off" placeholder="예: 브라이튼 여의도" />
+              </label>
+              <label class="field">
+                <span>금액 조건</span>
+                <input id="budget" autocomplete="off" placeholder="예: 매매 15억 이하" />
+              </label>
+              <label class="field">
+                <span>입주 희망일</span>
+                <input id="moveDate" autocomplete="off" placeholder="예: 7월 말, 협의 가능" />
+              </label>
+              <label class="field">
+                <span>희망 면적</span>
+                <input id="desiredSize" autocomplete="off" placeholder="예: 전용 84㎡" />
+              </label>
+              <label class="field">
+                <span>방 개수</span>
+                <input id="roomCount" autocomplete="off" placeholder="예: 방 3개" />
+              </label>
+              <label class="field wide-two">
+                <span>꼭 필요한 조건</span>
+                <input id="mustHave" autocomplete="off" placeholder="예: 주차 1대, 엘리베이터, 남향" />
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>상담 내용과 다음 연락</h3>
+            <div class="form-grid two-cols">
+              <label class="field memo-field">
+                <span>상담 메모</span>
+                <textarea id="memo" rows="4" placeholder="관심 매물, 안내한 내용, 손님 반응을 자유롭게 적어 주세요."></textarea>
+              </label>
+              <div class="stacked-fields">
+                <label class="field">
+                  <span>다음 연락 일시</span>
+                  <input id="followUpAt" type="datetime-local" />
+                </label>
+                <label class="field">
+                  <span>다음에 할 일</span>
+                  <input id="followUpNote" autocomplete="off" placeholder="예: 신규 매물 3건 정리해서 전화" />
+                </label>
+                <button class="calendar-button" id="addFormToCalendar" type="button">구글 캘린더에 추가</button>
+                <small class="field-help">단지명, 연락 시간, 할 일만 Google 일정 작성 화면에 입력됩니다.</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <label class="check-row">
+              <input id="privacyConsent" type="checkbox" />
+              <span>개인정보 제공 동의 확인</span>
+            </label>
+            <div class="button-row">
+              <button class="secondary-button ghost-button" id="resetForm" type="button">입력 초기화</button>
+              <button class="primary-button" type="submit">상담 메모 저장</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="tab-panel consultation-list-panel" id="listPanel" data-panel="list">
+        <div class="section-head list-heading">
+          <div>
+            <p class="kicker">CLIENTS</p>
+            <h2>저장된 손님</h2>
+          </div>
+          <button class="primary-button" type="button" data-open-form>+ 새 상담</button>
+        </div>
+        <div class="toolbar">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" autocomplete="off" placeholder="연락처, 단지명, 메모 검색" />
+          </label>
+          <input id="statusFilter" autocomplete="off" aria-label="진행 상태 필터" placeholder="진행 상태 검색" />
+        </div>
+        <div class="card-list" id="recordsList"></div>
+      </section>
+
+      <section class="tab-panel consultation-list-panel" id="phonesPanel" data-panel="phones">
+        <div class="section-head list-heading">
+          <div>
+            <p class="kicker">PHONE COPY</p>
+            <h2>전화번호 선택</h2>
+          </div>
+          <p class="form-guide">필요한 번호를 고른 뒤 쉼표 형식으로 복사합니다.</p>
+        </div>
+        <div class="phone-toolbar">
+          <label class="check-row">
+            <input id="selectAllPhones" type="checkbox" />
+            <span>전체 선택</span>
+          </label>
+          <div class="phone-copy-actions">
+            <strong id="selectedPhoneCount">0개 선택</strong>
+            <button class="secondary-button ghost-button" id="clearPhoneSelection" type="button">선택 해제</button>
+            <button class="primary-button" id="copySelectedPhones" type="button">전화번호 복사</button>
+          </div>
+        </div>
+        <div class="card-list phone-list" id="phoneList"></div>
+      </section>
+
+      <section class="tab-panel consultation-list-panel" id="followupPanel" data-panel="followup">
+        <div class="section-head list-heading">
+          <div>
+            <p class="kicker">FOLLOW UP</p>
+            <h2>연락 예정 손님</h2>
+          </div>
+          <p class="form-guide">시간이 지난 연락부터 먼저 표시합니다.</p>
+        </div>
+        <div class="card-list" id="followupList"></div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="office-ui-utils.js"></script>
+    <script src="consultation-api.js"></script>
+    <script src="consultations-ui.js"></script>
+    <script src="consultations.js"></script>
+    <script src="keepalive.js"></script>
+  </body>
+</html>

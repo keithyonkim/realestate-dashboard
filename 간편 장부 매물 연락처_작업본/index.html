@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>간편 부동산 장부</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <nav class="app-switcher" aria-label="프로그램 화면 선택">
+        <a class="app-switcher-link active" href="/">매물장</a>
+        <a class="app-switcher-link" href="/consultations.html">상담메모장</a>
+        <a class="app-switcher-link" href="/data-management.html">자료관리</a>
+      </nav>
+
+      <header class="topbar">
+        <div>
+          <p class="kicker">간편</p>
+          <h1>간편매물장</h1>
+        </div>
+        <div class="summary-strip" aria-label="거래 유형별 매물 수">
+          <span><b id="saleCount">0</b> 매매</span>
+          <span><b id="leaseCount">0</b> 전세</span>
+          <span><b id="monthlyCount">0</b> 월세</span>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="화면 선택">
+        <button class="tab-button active" type="button" data-tab="registerPanel">매물장</button>
+        <button class="tab-button" type="button" data-tab="searchPanel">검색</button>
+        <button class="tab-button" type="button" data-tab="searchOptionsPanel">표시 옵션</button>
+        <button class="tab-button danger-tab" type="button" data-tab="deletePanel">전체 삭제</button>
+      </nav>
+
+      <section id="registerPanel" class="tab-panel active">
+        <section class="global-memo-panel" aria-label="전체 메모">
+          <div class="section-head">
+            <h2>전체 메모</h2>
+            <span id="globalMemoStatus">저장됨</span>
+          </div>
+          <textarea id="globalMemo" class="global-memo" rows="3" placeholder="전체 공지나 전달사항 입력"></textarea>
+        </section>
+
+        <section class="entry-layout">
+          <form id="listingForm" class="form-panel" autocomplete="off">
+            <div class="form-head">
+              <h2 id="formTitle">매물 입력</h2>
+              <div class="form-actions">
+                <button id="editCancelButton" class="ghost-button hidden" type="button">수정 취소</button>
+                <button id="clearFormButton" class="ghost-button" type="button">비우기</button>
+              </div>
+            </div>
+
+            <div class="form-grid top-date-grid">
+              <label>
+                등록날짜
+                <input id="registrationDate" name="registrationDate" type="date" required />
+              </label>
+            </div>
+
+            <fieldset class="field-group">
+              <legend>물건종류</legend>
+              <div class="segmented-control property-control" role="radiogroup" aria-label="물건종류">
+                <label>
+                  <input type="radio" name="propertyType" value="아파트" checked />
+                  <span>아파트</span>
+                </label>
+                <label>
+                  <input type="radio" name="propertyType" value="오피스텔" />
+                  <span>오피스텔</span>
+                </label>
+                <label>
+                  <input type="radio" name="propertyType" value="상가/사무실" />
+                  <span>상가/사무실</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend>거래유형</legend>
+              <div class="segmented-control" role="radiogroup" aria-label="거래유형">
+                <label>
+                  <input type="radio" name="dealType" value="매매" checked />
+                  <span>매매</span>
+                </label>
+                <label>
+                  <input type="radio" name="dealType" value="전세" />
+                  <span>전세</span>
+                </label>
+                <label>
+                  <input type="radio" name="dealType" value="월세" />
+                  <span>월세</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-grid">
+              <label>
+                단지명
+                <input id="complexName" name="complexName" required placeholder="예: 서울아파트" />
+              </label>
+              <label>
+                <span id="sizePyeongLabel">분양평형</span>
+                <div class="with-unit">
+                  <input id="sizePyeong" name="sizePyeong" inputmode="decimal" placeholder="예: 34" />
+                  <span>평</span>
+                </div>
+              </label>
+              <label>
+                전용평형
+                <div class="with-unit">
+                  <input id="exclusivePyeong" name="exclusivePyeong" inputmode="decimal" placeholder="예: 28" />
+                  <span>평</span>
+                </div>
+              </label>
+              <label>
+                동
+                <input id="building" name="building" required placeholder="예: 101" />
+              </label>
+              <label>
+                호
+                <input id="unit" name="unit" required placeholder="예: 1203" />
+              </label>
+              <label>
+                <span id="priceLabel">매매가</span>
+                <input id="price" name="price" required placeholder="예: 23억 5,000" />
+              </label>
+              <label>
+                거주
+                <input id="clearance" name="clearance" placeholder="예: 주인거주, 공가, 협의" />
+              </label>
+              <label>
+                이사일/만기일
+                <input id="date" name="date" required placeholder="예: 즉시입주, 협의, 2026.05.29" />
+              </label>
+              <label>
+                집상태
+                <input id="condition" name="condition" placeholder="예: 올수리, 기본" />
+              </label>
+              <label class="officetel-field registration-available-field hidden">
+                전입가능여부
+                <select id="registrationAvailable" name="registrationAvailable">
+                  <option value="가능">가능</option>
+                  <option value="불가">불가</option>
+                </select>
+              </label>
+              <label class="officetel-field officetel-monthly-field hidden">
+                부가세여부
+                <select id="vatStatus" name="vatStatus">
+                  <option value="부가세없음">부가세없음</option>
+                  <option value="부가세있음">부가세있음</option>
+                </select>
+              </label>
+              <label class="officetel-field officetel-sale-field hidden">
+                사업자여부
+                <select id="businessType" name="businessType">
+                  <option value="없음">없음</option>
+                  <option value="일반">일반</option>
+                  <option value="주택">주택</option>
+                </select>
+              </label>
+              <label>
+                메모
+                <input id="note" name="note" placeholder="선택 입력" />
+              </label>
+              <label>
+                물건지 부동산
+                <input id="propertyOffice" name="propertyOffice" placeholder="선택 입력" />
+              </label>
+            </div>
+
+            <button id="listingSubmitButton" class="primary-button" type="submit">매물장 생성</button>
+          </form>
+
+          <aside class="preview-panel" aria-live="polite">
+            <div class="preview-head">
+              <h2>최근 입력</h2>
+              <span id="totalCount">총 0건</span>
+            </div>
+            <div id="latestPreview" class="empty-state">아직 등록된 매물이 없습니다.</div>
+          </aside>
+        </section>
+
+        <section class="board-section" aria-label="거래유형별 요약">
+          <div class="section-head">
+            <h2>거래유형별 요약</h2>
+          </div>
+          <div class="deal-columns summary-columns" id="dealSummary"></div>
+        </section>
+      </section>
+
+      <section id="searchPanel" class="tab-panel">
+        <section class="search-shell">
+          <div class="search-filters">
+            <div class="section-head">
+              <h2>매물 검색</h2>
+              <button id="searchClearButton" class="ghost-button" type="button">조건 초기화</button>
+            </div>
+            <div class="search-grid">
+              <label class="wide-field">
+                검색어
+                <input id="searchKeyword" placeholder="단지명, 동호수, 가격, 메모, 부동산명 검색" />
+              </label>
+              <label>
+                물건종류
+                <select id="searchPropertyType">
+                  <option value="">전체</option>
+                  <option value="아파트">아파트</option>
+                  <option value="오피스텔">오피스텔</option>
+                  <option value="상가/사무실">상가/사무실</option>
+                </select>
+              </label>
+              <label>
+                거래유형
+                <select id="searchDealType">
+                  <option value="">전체</option>
+                  <option value="매매">매매</option>
+                  <option value="전세">전세</option>
+                  <option value="월세">월세</option>
+                </select>
+              </label>
+              <label>
+                집상태
+                <input id="searchCondition" placeholder="전체 또는 직접 입력" />
+              </label>
+              <label>
+                거주
+                <input id="searchClearance" placeholder="전체 또는 직접 입력" />
+              </label>
+              <label>
+                전입
+                <select id="searchRegistrationAvailable">
+                  <option value="">전체</option>
+                  <option value="가능">가능</option>
+                  <option value="불가">불가</option>
+                </select>
+              </label>
+              <label>
+                부가세
+                <select id="searchVatStatus">
+                  <option value="">전체</option>
+                  <option value="부가세없음">부가세없음</option>
+                  <option value="부가세있음">부가세있음</option>
+                </select>
+              </label>
+              <label>
+                사업자
+                <select id="searchBusinessType">
+                  <option value="">전체</option>
+                  <option value="없음">없음</option>
+                  <option value="일반">일반</option>
+                  <option value="주택">주택</option>
+                </select>
+              </label>
+              <label>
+                정렬
+                <select id="searchSort">
+                  <option value="latest">최신등록순</option>
+                  <option value="moveDate">이사일/만기일순</option>
+                  <option value="complex">단지명순</option>
+                  <option value="priceDesc">가격 높은순</option>
+                  <option value="priceAsc">가격 낮은순</option>
+                </select>
+              </label>
+              <label>
+                표시
+                <select id="searchPageSize">
+                  <option value="10">10개씩 보기</option>
+                  <option value="20">20개씩 보기</option>
+                  <option value="50">50개씩 보기</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="search-results">
+            <div class="section-head">
+              <h2>검색 결과</h2>
+              <div class="search-result-actions">
+                <span id="searchCount">0건</span>
+                <button id="searchCopyAllButton" class="ghost-button" type="button">카톡 전체복사</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="listing-table">
+                <thead>
+                  <tr id="searchTableHeadRow"></tr>
+                </thead>
+                <tbody id="searchTableBody"></tbody>
+              </table>
+            </div>
+            <div id="searchPagination" class="pagination"></div>
+          </div>
+        </section>
+      </section>
+
+      <section id="searchOptionsPanel" class="tab-panel">
+        <section class="search-options-panel" aria-labelledby="searchOptionsTitle">
+          <div class="section-head">
+            <h2 id="searchOptionsTitle">검색결과 표시 옵션</h2>
+            <button id="searchColumnsResetButton" class="ghost-button" type="button">기본값으로</button>
+          </div>
+          <div id="searchColumnsList" class="search-columns-list"></div>
+        </section>
+      </section>
+
+      <section id="deletePanel" class="tab-panel">
+        <section class="delete-panel" aria-labelledby="deletePanelTitle">
+          <div class="delete-panel-copy">
+            <p class="delete-kicker">데이터 관리</p>
+            <h2 id="deletePanelTitle">전체 매물 삭제</h2>
+            <p>현재 저장된 매물을 한 번에 모두 삭제합니다. 삭제 후에는 되돌릴 수 없으니 필요한 경우 먼저 CSV 파일로 백업해 주세요.</p>
+            <p>전체 메모는 삭제하지 않고 그대로 유지합니다.</p>
+          </div>
+          <div class="delete-summary">
+            <span>현재 등록된 매물</span>
+            <strong id="clearAllCount">0건</strong>
+          </div>
+          <button id="clearAllButton" class="danger-button delete-all-button" type="button">등록된 매물 전체 삭제</button>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="detailModal" class="detail-modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+      <div class="detail-dialog">
+        <div class="detail-head">
+          <div>
+            <span id="detailModalBadge" class="badge sale">매매</span>
+            <h2 id="detailModalTitle">매물 상세</h2>
+            <p id="detailModalSubtitle"></p>
+          </div>
+          <button id="detailModalClose" class="modal-close" type="button" aria-label="상세창 닫기">×</button>
+        </div>
+        <div id="detailModalBody" class="detail-body"></div>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="listing-data.js"></script>
+    <script src="office-ui-utils.js"></script>
+    <script src="database-api.js"></script>
+    <script src="dom-elements.js"></script>
+    <script src="app-ui.js"></script>
+    <script src="search-ui.js"></script>
+    <script src="app.js"></script>
+    <script src="keepalive.js"></script>
+  </body>
+</html>
